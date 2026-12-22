@@ -1,6 +1,7 @@
 from session_gen import make_session
 from datetime import date
 
+
 def lambda_handler(event, context):
     params = event.get("queryStringParameters") or {}
     session_date = params.get("date")or str(date.today())
