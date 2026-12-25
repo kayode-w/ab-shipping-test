@@ -4,7 +4,16 @@ from datetime import date
 
 VARIANTS = ['A', 'B']
 
-def make_session(session_number, session_date):
+def make_session(session_number, session_date) -> dict:
+
+    """
+    Make a session record for a visitor.
+    Arguments:
+        session_number (int): The number of the session.
+        session_date (str): The date of the session in YYYY-MM-DD format.
+    Returns:
+        dict: A dictionary containing the session information.
+    """
 
     str_to_date = date.fromisoformat(session_date) #convert the text to date obj
     dte_tag = str_to_date.strftime("%Y%m%d") #convert to one full date '2026-01-01' - '20260101'
@@ -58,5 +67,5 @@ def make_session(session_number, session_date):
         'order_amount': order_value
     }
 
-if __name__ == "__main__":
-    print(make_session(1, "2026-12-04"))
+# if __name__ == "__main__":
+#     print(make_session(1, "2026-12-04"))
